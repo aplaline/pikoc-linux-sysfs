@@ -7,7 +7,7 @@ attribute files, the devices of a class (`tty`, `input`, …) and the USB device
 can run over a made-up tree.
 
 Used by [pikoc-serialport](https://github.com/aplaline/pikoc-serialport) (port listing) and
-[pikoc-gamepad](https://github.com/aplaline/pikoc-gamepad) (input devices). Needs Pikoc 0.9.0 or later.
+[pikoc-gamepad](https://github.com/aplaline/pikoc-gamepad) (input devices). Needs Pikoc 0.15.0 or later.
 
 ## Use
 
