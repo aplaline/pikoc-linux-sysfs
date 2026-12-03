@@ -1,18 +1,18 @@
-# pico-linux-sysfs
+# pikoc-linux-sysfs
 
-Reading Linux's [sysfs](https://docs.kernel.org/filesystems/sysfs.html) from [Pico](https://github.com/padcom/pico-lang):
-attribute files, the devices of a class (`tty`, `input`, …) and the USB device one sits on. Plain Pico over `std/fs`
+Reading Linux's [sysfs](https://docs.kernel.org/filesystems/sysfs.html) from [Pikoc](https://github.com/aplaline/pikoc):
+attribute files, the devices of a class (`tty`, `input`, …) and the USB device one sits on. Plain Pikoc over `std/fs`
 (symbolic links are resolved here, not by libc), so it works interpreted too. Nothing throws: what can't be read is
 `null` (or an empty list), as on a system without sysfs or in a sandbox. Every function takes the sysfs root, so tests
 can run over a made-up tree.
 
-Used by [pico-serialport](https://github.com/padcom/pico-serialport) (port listing) and
-[pico-gamepad](https://github.com/padcom/pico-gamepad) (input devices). Needs Pico 0.9.0 or later.
+Used by [pikoc-serialport](https://github.com/aplaline/pikoc-serialport) (port listing) and
+[pikoc-gamepad](https://github.com/aplaline/pikoc-gamepad) (input devices). Needs Pikoc 0.9.0 or later.
 
 ## Use
 
 ```ts
-import { classDevices, usbDeviceOf } from "padcom/pico-linux-sysfs"
+import { classDevices, usbDeviceOf } from "padcom/pikoc-linux-sysfs"
 
 for (const tty of await classDevices("tty")) {
   const device = tty.device
@@ -22,7 +22,7 @@ for (const tty of await classDevices("tty")) {
 }
 ```
 
-Add it with `pico add https://github.com/padcom/pico-linux-sysfs --tag v0.1.0`.
+Add it with `pikoc add https://github.com/aplaline/pikoc-linux-sysfs --tag v0.2.0`.
 
 ## API
 
@@ -37,7 +37,7 @@ Add it with `pico add https://github.com/padcom/pico-linux-sysfs --tag v0.1.0`.
 
 ## Tests
 
-`pico test .` builds a small sysfs tree under `/tmp` (with the kernel's relative links) and reads it.
+`pikoc test .` builds a small sysfs tree under `/tmp` (with the kernel's relative links) and reads it.
 
 ## License
 

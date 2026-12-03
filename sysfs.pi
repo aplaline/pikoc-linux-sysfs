@@ -1,5 +1,5 @@
 // Reading Linux's sysfs (/sys): attributes, the devices of a class, and the USB device a device sits
-// on. Plain Pico over std/fs (symlinks resolved here, not by libc), so it runs interpreted too; every
+// on. Plain Pikoc over std/fs (symlinks resolved here, not by libc), so it runs interpreted too; every
 // function takes the sysfs root, so tests can use a made-up tree. Nothing fails: what can't be read
 // is null (or empty), as on a system without sysfs or in a sandbox.
 import { readDir, readText, readlink, stat } from "std/fs"

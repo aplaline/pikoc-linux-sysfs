@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  PICO_VERSION: 0.9.0
+  PIKOC_VERSION: 0.15.0
 
 jobs:
   ci:
@@ -28,26 +28,26 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v4
-      - name: Install the pinned Pico
+      - name: Install the pinned Pikoc
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$PICO_VERSION
-          gh release download "v$v" -R padcom/pico-lang -p "pico-$v-${{ matrix.target }}.tar.gz" -D "$RUNNER_TEMP"
-          mkdir -p "$RUNNER_TEMP/pico"
-          tar -xzf "$RUNNER_TEMP/pico-$v-${{ matrix.target }}.tar.gz" -C "$RUNNER_TEMP/pico"
-          dirname "$(find "$RUNNER_TEMP/pico" -type f -name pico -perm -u+x | head -1)" >> "$GITHUB_PATH"
+          v=$PIKOC_VERSION
+          gh release download "v$v" -R aplaline/pikoc -p "pikoc-$v-${{ matrix.target }}.tar.gz" -D "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/pikoc"
+          tar -xzf "$RUNNER_TEMP/pikoc-$v-${{ matrix.target }}.tar.gz" -C "$RUNNER_TEMP/pikoc"
+          dirname "$(find "$RUNNER_TEMP/pikoc" -type f -name pikoc -perm -u+x | head -1)" >> "$GITHUB_PATH"
       - name: Format
         run: |
-          pico --version
-          pico fmt --check .
+          pikoc --version
+          pikoc fmt --check .
       - name: Lint
-        run: pico lint .
+        run: pikoc lint .
       - name: Tests
         run: |
-          pico test . | tee "$RUNNER_TEMP/test.log"
+          pikoc test . | tee "$RUNNER_TEMP/test.log"
           bash .github/tests-ran.sh "$RUNNER_TEMP/test.log"
       - name: Tests (interpreted)
         run: |
-          pico test --interp . | tee "$RUNNER_TEMP/test-interp.log"
+          pikoc test --interp . | tee "$RUNNER_TEMP/test-interp.log"
           bash .github/tests-ran.sh "$RUNNER_TEMP/test-interp.log"
