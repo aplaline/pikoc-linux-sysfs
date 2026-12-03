@@ -5,14 +5,19 @@ import { pid } from "std/process"
 import { attribute, attributeOr, canonical, classDevices, parseHex, usbDeviceOf } from "./index"
 
 async function tree(): Promise<string> throws Error {
-  const root = `/tmp/pico-linux-sysfs-${pid}`
+  const root = `/tmp/pikoc-linux-sysfs-${pid}`
   if (await exists(root)) {
     await remove(root, true)
   }
   const usb = `${root}/devices/pci0000:00/usb1/1-1`
   await mkdir(`${usb}/1-1:1.0/ttyUSB0/tty/ttyUSB0`, true)
   await mkdir(`${root}/devices/platform/serial8250`, true)
-  for (const [name, value] of [["idVendor", "0403"], ["idProduct", "6001"], ["serial", "A10K1D2X"], ["manufacturer", "FTDI"]]) {
+  for (const [name, value] of [
+    ["idVendor", "0403"],
+    ["idProduct", "6001"],
+    ["serial", "A10K1D2X"],
+    ["manufacturer", "FTDI"]
+  ]) {
     await writeText(`${usb}/${name}`, `${value}\n`)
   }
   await mkdir(`${root}/class/tty/tty0`, true)
