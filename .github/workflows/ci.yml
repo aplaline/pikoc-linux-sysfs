@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  PIKOC_VERSION: 0.15.1
+  PIKOC_VERSION: 0.15.2
 
 jobs:
   ci:
